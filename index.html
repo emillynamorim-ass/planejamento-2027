@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teu Planejamento 2027 · Emillyn Amorim</title>
+<meta name="description" content="Responde umas perguntinhas sobre o teu 2026 e recebe o teu planejamento de Instagram pra 2027, montado pra tua rotina.">
+<meta property="og:title" content="Teu Planejamento 2027">
+<meta property="og:description" content="Responde umas perguntinhas e recebe o teu plano de Instagram pra 2027.">
+<meta property="og:image" content="foto.jpg">
+<meta name="theme-color" content="#F3EEE6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --creme:#F3EEE6; --papel:#FBF8F3; --areia:#EFE8DE; --linha:#E4DBCF;
+    --cafe:#231A17; --taupe:#857770; --texto:#4d413c;
+    --rose:#B4566A; --rose-esc:#8F3F52; --rose-suave:#F1E0E0; --rose-claro:#D98A98;
+    --verde:#4A7A58; --verde-s:#E1EBDF; --must:#946F1D; --must-s:#F3E9CF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--creme);color:var(--cafe);font-family:'Manrope',system-ui,sans-serif;font-size:15px;line-height:1.5;
+       padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);min-height:100vh}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:540px;margin:0 auto;padding:0 18px 48px}
+  .serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+  em{font-style:italic;color:var(--rose)}
+  .rotulo{font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--taupe)}
+  [hidden]{display:none!important}
+
+  /* CAPA */
+  .capa{text-align:center;padding:34px 0 10px}
+  .avatar{width:86px;height:86px;border-radius:50%;object-fit:cover;border:3px solid var(--papel);box-shadow:0 6px 20px rgba(43,31,28,.12);background:var(--areia)}
+  .arroba{display:inline-block;font-size:12px;font-weight:600;color:var(--rose-esc);background:var(--rose-suave);border-radius:99px;padding:5px 14px;margin:12px 0 14px}
+  .capa h1{font-size:44px;line-height:1;margin-bottom:12px}
+  .capa p{color:var(--taupe);font-size:15px;max-width:400px;margin:0 auto}
+  .pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+  .pill{font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--papel);border:1px solid var(--linha)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;border-radius:12px;padding:14px 20px;
+       background:var(--rose);color:#fff;border:0;cursor:pointer;transition:background .2s,transform .15s;min-height:50px}
+  .btn:hover{background:var(--rose-esc)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{background:#d8c9c4;cursor:not-allowed}
+  .btn.cheio{width:100%}
+  .btn.sec{background:transparent;color:var(--cafe);border:1px solid var(--linha)}
+  .btn.sec:hover{background:var(--areia)}
+
+  /* QUIZ */
+  .barra{height:6px;background:var(--areia);border-radius:99px;overflow:hidden;margin:26px 0 8px}
+  .barra i{display:block;height:100%;width:0;background:var(--rose);border-radius:99px;transition:width .35s}
+  .passo-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .voltar{background:none;border:0;color:var(--taupe);font-size:13px;font-weight:600;cursor:pointer;padding:6px 0}
+  .pergunta{background:var(--papel);border:1px solid var(--linha);border-radius:22px;padding:24px 20px}
+  .pergunta h2{font-size:30px;line-height:1.08;margin:6px 0 6px}
+  .pergunta .ajuda{color:var(--taupe);font-size:13.5px;margin-bottom:16px}
+  .opcoes{display:grid;gap:8px}
+  .opcao{width:100%;text-align:left;font-weight:600;font-size:14.5px;background:var(--creme);border:1.5px solid var(--linha);border-radius:12px;
+         padding:14px 15px;cursor:pointer;transition:background .2s,border-color .2s}
+  .opcao:hover,.opcao:focus-visible{background:var(--rose-suave);border-color:var(--rose-claro);outline:none}
+  .opcao.sel{background:var(--rose-suave);border-color:var(--rose)}
+  .opcao small{display:block;font-weight:500;font-size:12.5px;color:var(--taupe);margin-top:2px}
+  .nota{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+  .nota .opcao{padding:12px 0;text-align:center;font-size:14px}
+  .nota-leg{display:flex;justify-content:space-between;font-size:11.5px;color:var(--taupe);margin-top:8px}
+  .campo{width:100%;font:inherit;font-size:16px;background:var(--creme);border:1.5px solid var(--linha);border-radius:12px;padding:14px 15px;color:var(--cafe)}
+  .campo:focus{outline:none;border-color:var(--rose)}
+  textarea.campo{min-height:96px;resize:vertical}
+  .acoes{margin-top:16px}
+
+  /* PLANO */
+  .plano-topo{text-align:center;padding:30px 0 8px}
+  .plano-topo h1{font-size:40px;line-height:1.02;margin:8px 0 10px}
+  .plano-topo p{color:var(--taupe);font-size:14px;max-width:420px;margin:0 auto}
+  .bloco{background:var(--papel);border:1px solid var(--linha);border-radius:18px;padding:20px 18px;margin-top:14px;break-inside:avoid}
+  .bloco h3{font-size:26px;line-height:1.08;margin:6px 0 8px}
+  .bloco p{font-size:14px;color:var(--texto)}
+  .bloco p+p{margin-top:8px}
+  .meta-frase{font-family:'Instrument Serif',Georgia,serif;font-size:26px;line-height:1.15;color:var(--cafe);border-left:3px solid var(--rose);padding:4px 0 4px 14px;margin:10px 0 4px}
+  .lista{list-style:none;display:grid;gap:7px;margin-top:10px}
+  .lista li{font-size:14px;color:var(--texto);padding-left:22px;position:relative}
+  .lista li::before{content:"";position:absolute;left:3px;top:7px;width:9px;height:5px;border-left:1.7px solid var(--verde);border-bottom:1.7px solid var(--verde);transform:rotate(-45deg)}
+  .numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .numero{background:var(--creme);border-radius:12px;padding:12px 8px;text-align:center}
+  .numero b{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:30px;line-height:1;color:var(--rose)}
+  .numero span{font-size:11.5px;color:var(--taupe);font-weight:600}
+  .trimestres{display:grid;gap:10px;margin-top:12px}
+  .tri{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:start;background:var(--creme);border-radius:12px;padding:13px}
+  .tri .q{font-family:'Instrument Serif',Georgia,serif;font-size:22px;line-height:1;color:var(--rose)}
+  .tri .q small{display:block;font-family:'Manrope',sans-serif;font-size:10.5px;color:var(--taupe);font-weight:700;letter-spacing:.6px;margin-top:4px}
+  .tri b{display:block;font-size:14.5px;margin-bottom:2px}
+  .tri span{font-size:13px;color:var(--texto)}
+  .semana{display:grid;gap:6px;margin-top:12px}
+  .dia{display:flex;gap:10px;align-items:center;font-size:13.5px;padding:9px 12px;border-radius:10px;background:var(--creme)}
+  .dia b{width:40px;flex:none;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--taupe)}
+  .dia.folga{opacity:.55}
+  .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:var(--rose-suave);color:var(--rose-esc);margin-right:6px}
+
+  /* PRESENTE */
+  .presente-btn{margin-top:22px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;
+       background:var(--cafe);color:#fff;border:0;border-radius:16px;padding:18px;cursor:pointer;box-shadow:0 10px 30px rgba(43,31,28,.22);
+       animation:pulsa 2.2s ease-in-out infinite}
+  .presente-btn:hover{background:#3a2c27}
+  @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+  .presente{margin-top:22px;background:var(--papel);border:2px solid var(--rose);border-radius:22px;padding:24px 20px;box-shadow:0 0 0 5px var(--rose-suave);
+       animation:abre .5s ease-out}
+  @keyframes abre{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .presente h3{font-size:32px;line-height:1.05;margin:8px 0 10px}
+  .preco-linha{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 4px}
+  .preco-de{color:var(--taupe);text-decoration:line-through;font-size:16px}
+  .preco-por{font-family:'Instrument Serif',Georgia,serif;font-size:44px;line-height:1;color:var(--rose)}
+  .selo-off{font-size:12px;font-weight:700;background:var(--verde-s);color:var(--verde);border-radius:99px;padding:4px 10px}
+  .prazo{font-size:12.5px;color:var(--must);background:var(--must-s);border-radius:10px;padding:8px 12px;margin:10px 0 14px;font-weight:600}
+  .bonus{display:flex;gap:12px;align-items:flex-start;border:1px dashed var(--linha);border-radius:14px;padding:13px 14px;margin-top:14px;font-size:13.5px;color:var(--texto)}
+  .bonus svg{flex:none;color:var(--rose);margin-top:2px}
+  .bonus b{color:var(--cafe)}
+  .fim-acoes{display:grid;gap:8px;margin-top:22px}
+  .rodape{text-align:center;color:var(--taupe);font-size:12px;margin-top:28px}
+
+  @media print{
+    body{background:#fff}
+    .no-print,.presente-btn,.presente,.fim-acoes{display:none!important}
+    .bloco{border-color:#ddd}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- CAPA -->
+  <section id="tela-capa" class="capa">
+    <img class="avatar" src="foto.jpg" alt="Emillyn Amorim">
+    <div><span class="arroba">@emillyn.amorim</span></div>
+    <h1 class="serif">Teu <em>2027</em><br>começa aqui</h1>
+    <p>Responde umas perguntinhas sobre como foi o teu 2026 e o que tu quer pra 2027. No final tu recebe o teu planejamento de Instagram, montado pra tua rotina de verdade.</p>
+    <div class="pills"><span class="pill">10 perguntinhas</span><span class="pill">3 minutinhos</span><span class="pill">Grátis</span></div>
+    <button class="btn cheio" onclick="comecar()">Quero montar meu 2027</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="tela-quiz" hidden>
+    <div class="barra"><i id="barra"></i></div>
+    <div class="passo-info">
+      <button class="voltar" id="voltar" onclick="voltar()">← Voltar</button>
+      <span class="rotulo" id="contador"></span>
+    </div>
+    <div class="pergunta" id="pergunta"></div>
+  </section>
+
+  <!-- PLANO -->
+  <section id="tela-plano" hidden></section>
+
+</main>
+
+<script>
+// ============================================================
+//  AJUSTES — troque aqui quando mudar
+// ============================================================
+// Link do checkout da oferta especial do GPS (R$397,90) na Kiwify:
+const CHECKOUT_GPS_PRESENTE = 'https://pay.kiwify.com.br/M4B0oDx'; // oferta "GPS do Perfil — Presente 2027" R$397,90 (order bump escritório R$57,90)
+// Quanto tempo o presente vale, contando de quando a pessoa recebe o plano:
+const PRESENTE_HORAS = 24;
+// Onde as respostas e o contato ficam guardados (Firebase do escritório, coleção leads_isca):
+const FIREBASE_PROJETO = 'escritorioestrutura';
+const FIREBASE_CHAVE = 'AIzaSyBh0QyuiK8WS2FPpB9eQx8S9rTuNaB5z_E';
+const ISCA = 'planejamento-2027';
+const PRECO_CHEIO = 'R$497,90';
+const PRECO_PRESENTE = 'R$397,90';
+const BUMP_CHEIO = 'R$67';
+const BUMP_PRESENTE = 'R$57,90';
+const WHATSAPP = '5547999323070';
+
+// ============================================================
+//  PERGUNTAS
+// ============================================================
+const PERGUNTAS = [
+  { id: 'nome', tipo: 'texto', titulo: 'Primeiro: como tu te chama?', ajuda: 'É pra eu deixar o teu plano com o teu nome.', placeholder: 'Teu primeiro nome' },
+  { id: 'inicio', titulo: 'Como foi o teu 2026 no Instagram?', opcoes: [
+    ['zero', 'Comecei do zero', 'Ainda tô descobrindo como funciona'],
+    ['solto', 'Postei, mas sem constância', 'Tinha semana que ia, semana que sumia'],
+    ['cresceu', 'Cresci, mas não vendi', 'Tem gente me seguindo, mas o dinheiro não vem'],
+    ['vende', 'Já vendo pelo Insta', 'Quero vender mais e com menos esforço'] ] },
+  { id: 'trava', titulo: 'O que mais te travou em 2026?', ajuda: 'Escolhe a que mais pesou.', opcoes: [
+    ['postar', 'Não saber o que postar'],
+    ['constancia', 'Manter a constância'],
+    ['vergonha', 'Vergonha de aparecer'],
+    ['gravar', 'Gravar e editar'],
+    ['vender', 'Transformar seguidor em cliente'] ] },
+  { id: 'sonho', titulo: 'E qual é o teu grande sonho pra 2027?', opcoes: [
+    ['renda', 'Ter uma renda extra pelo Insta'],
+    ['clt', 'Sair do CLT e viver do digital'],
+    ['publi', 'Fechar parcerias e publis com marcas'],
+    ['vender', 'Vender mais o meu produto ou serviço'],
+    ['orgulho', 'Ter um perfil que eu me orgulhe'] ] },
+  { id: 'oferta', titulo: 'Hoje tu vende ou quer vender o quê?', opcoes: [
+    ['servico', 'Um serviço', 'Atendimento, consultoria, estética, aulas...'],
+    ['produto', 'Um produto físico', 'Loja, artesanato, confeitaria...'],
+    ['digital', 'Um produto digital', 'Ebook, curso, template...'],
+    ['marcas', 'Quero trabalhar com marcas', 'Publi, permuta, UGC'],
+    ['naosei', 'Ainda não sei'] ] },
+  { id: 'rotina', titulo: 'Como é a tua rotina hoje?', opcoes: [
+    ['maeclt', 'Sou mãe e trabalho fora'],
+    ['clt', 'Trabalho fora (CLT)'],
+    ['mae', 'Sou mãe e fico em casa'],
+    ['conta', 'Já trabalho por conta própria'] ] },
+  { id: 'tempo', titulo: 'Quanto tempo por semana tu consegue dar pro Insta?', ajuda: 'Sendo bem sincera contigo mesma.', opcoes: [
+    ['1', 'Menos de 3 horas'],
+    ['2', 'De 3 a 5 horas'],
+    ['3', 'De 5 a 10 horas'],
+    ['4', 'Mais de 10 horas'] ] },
+  { id: 'nota', tipo: 'nota', titulo: 'De 0 a 10, quanto o teu perfil hoje mostra quem tu é e o que tu faz?', ajuda: 'Bio, destaques, feed: quem chega entende na hora?' },
+  { id: 'meta', tipo: 'longo', titulo: 'Escreve a tua meta principal pra 2027 numa frase.', ajuda: 'Do teu jeito. Ex.: "Quero fechar minha primeira publi paga" ou "Quero vender 10 bolos por semana pelo Insta".', placeholder: 'Em 2027 eu quero...' },
+  { id: 'contato', tipo: 'contato', titulo: 'Última coisinha antes de receber teu planejamento', ajuda: 'Me deixa teu WhatsApp e teu @ pra eu conseguir te mandar novidades e conhecer teu perfil.' },
+];
+
+const resp = {};
+let passo = 0;
+const $ = id => document.getElementById(id);
+const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+function comecar() {
+  $('tela-capa').hidden = true; $('tela-quiz').hidden = false;
+  mostrar();
+}
+
+function mostrar() {
+  const p = PERGUNTAS[passo];
+  $('barra').style.width = (passo / PERGUNTAS.length * 100) + '%';
+  $('contador').textContent = (passo + 1) + ' de ' + PERGUNTAS.length;
+  $('voltar').style.visibility = passo === 0 ? 'hidden' : 'visible';
+  let h = '<span class="rotulo">Pergunta ' + (passo + 1) + '</span><h2 class="serif">' + esc(p.titulo) + '</h2>' +
+    (p.ajuda ? '<p class="ajuda">' + esc(p.ajuda) + '</p>' : '<div style="height:10px"></div>');
+  if (p.tipo === 'texto' || p.tipo === 'longo') {
+    const v = esc(resp[p.id] || '');
+    h += p.tipo === 'texto'
+      ? '<input class="campo" id="campo" maxlength="40" autocomplete="given-name" placeholder="' + esc(p.placeholder) + '" value="' + v + '">'
+      : '<textarea class="campo" id="campo" maxlength="220" placeholder="' + esc(p.placeholder) + '">' + v + '</textarea>';
+    h += '<div class="acoes"><button class="btn cheio" id="seguir" onclick="seguirTexto()">Continuar</button></div>';
+  } else if (p.tipo === 'contato') {
+    h += '<label class="rotulo" for="whats">WhatsApp com DDD</label>' +
+      '<input class="campo" id="whats" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(47) 99999-9999" value="' + esc(resp.whatsapp || '') + '" style="margin:6px 0 14px">' +
+      '<label class="rotulo" for="insta">Teu @ do Instagram</label>' +
+      '<input class="campo" id="insta" autocapitalize="none" autocorrect="off" maxlength="40" placeholder="@teuperfil" value="' + esc(resp.instagram || '') + '" style="margin-top:6px">' +
+      '<p class="ajuda" id="erro-contato" style="color:var(--rose-esc);margin:10px 0 0" hidden></p>' +
+      '<div class="acoes"><button class="btn cheio" id="seguir-contato" onclick="seguirContato()">Receber meu planejamento 2027</button></div>' +
+      '<p class="ajuda" style="font-size:12px;margin:12px 0 0">Teus dados ficam só comigo e tu pode pedir pra apagar quando quiser. <a href="https://emillynamorim-ass.github.io/meu-negocio/privacidade.html" target="_blank" rel="noopener" style="text-decoration:underline">Privacidade</a></p>';
+  } else if (p.tipo === 'nota') {
+    h += '<div class="nota">' + Array.from({ length: 11 }, (_, i) =>
+      '<button class="opcao' + (resp.nota === i ? ' sel' : '') + '" onclick="escolher(' + i + ')">' + i + '</button>').join('') + '</div>' +
+      '<div class="nota-leg"><span>Não mostra nada</span><span>Mostra tudo</span></div>';
+  } else {
+    h += '<div class="opcoes">' + p.opcoes.map(([v, t, s]) =>
+      '<button class="opcao' + (resp[p.id] === v ? ' sel' : '') + '" onclick="escolher(\'' + v + '\')">' + esc(t) + (s ? '<small>' + esc(s) + '</small>' : '') + '</button>').join('') + '</div>';
+  }
+  $('pergunta').innerHTML = h;
+  const c = $('campo');
+  if (c) {
+    c.focus();
+    const ok = () => { $('seguir').disabled = c.value.trim().length < 2; };
+    c.addEventListener('input', ok); ok();
+    if (p.tipo === 'texto') c.addEventListener('keydown', e => { if (e.key === 'Enter' && c.value.trim().length >= 2) seguirTexto(); });
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function escolher(v) {
+  resp[PERGUNTAS[passo].id] = v;
+  mostrar();
+  setTimeout(avancar, 220);
+}
+function seguirTexto() {
+  const v = $('campo').value.trim();
+  if (v.length < 2) return;
+  resp[PERGUNTAS[passo].id] = v;
+  avancar();
+}
+function avancar() {
+  if (passo < PERGUNTAS.length - 1) { passo++; mostrar(); }
+  else gerarPlano();
+}
+function voltar() { if (passo > 0) { passo--; mostrar(); } }
+
+function seguirContato() {
+  const w = $('whats').value.trim(), dig = w.replace(/\D/g, '');
+  const ig = $('insta').value.trim().replace(/^@+/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?].*$/, '');
+  const erro = $('erro-contato');
+  let msg = '';
+  if (dig.length < 10 || dig.length > 13) msg = 'Confere teu WhatsApp: coloca o DDD e o número.';
+  else if (!/^[A-Za-z0-9._]{1,30}$/.test(ig)) msg = 'Confere teu @: só letras, números, ponto e underline.';
+  if (msg) { erro.textContent = msg; erro.hidden = false; return; }
+  resp.whatsapp = w; resp.instagram = ig;
+  salvarLead(dig, ig);
+  gerarPlano();
+}
+
+// Prazo do presente: 72 h contando da 1ª vez que a pessoa recebeu o plano neste celular
+function prazoPresente() {
+  const K = 'pl2027_presente_ate';
+  let ate = window.__presenteAte || 0;
+  if (!ate) { try { ate = Number(localStorage.getItem(K) || 0); } catch (e) {} }
+  if (!ate) { ate = Date.now() + PRESENTE_HORAS * 3600 * 1000; try { localStorage.setItem(K, String(ate)); } catch (e) {} }
+  window.__presenteAte = ate;
+  return ate;
+}
+
+function salvarLead(whats, insta) {
+  const s = v => ({ stringValue: String(v == null ? '' : v).slice(0, 220) });
+  const doc = { fields: {
+    isca: s(ISCA), nome: s(resp.nome.slice(0, 40)), whatsapp: s(whats), instagram: s(insta),
+    inicio: s(resp.inicio), trava: s(resp.trava), sonho: s(resp.sonho), oferta: s(resp.oferta),
+    rotina: s(resp.rotina), tempo: s(resp.tempo), nota: { integerValue: String(resp.nota) }, meta: s(resp.meta),
+    criadoEm: s(new Date().toISOString()), presenteAte: s(new Date(prazoPresente()).toISOString()),
+  } };
+  try {
+    fetch('https://firestore.googleapis.com/v1/projects/' + FIREBASE_PROJETO + '/databases/(default)/documents/leads_isca?key=' + FIREBASE_CHAVE,
+      { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(doc), keepalive: true })
+      .then(r => { if (!r.ok) r.text().then(t => console.warn('lead não salvo', r.status, t)); })
+      .catch(e => console.warn('lead não salvo', e));
+  } catch (e) { console.warn(e); }
+}
+
+function tempoRestante(ate) {
+  const ms = ate - Date.now();
+  if (ms <= 0) return '';
+  const h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000);
+  const d = Math.floor(h / 24);
+  return d >= 1 ? d + (d === 1 ? ' dia e ' : ' dias e ') + (h % 24) + 'h' : h + 'h e ' + m + 'min';
+}
+
+// ============================================================
+//  O PLANO
+// ============================================================
+const TRAVA = {
+  postar: { titulo: 'Nunca mais sentar sem saber o que postar', texto: 'Antes de janeiro, define os teus 3 assuntos principais e monta um banco com 30 ideias. Quando for criar, tu escolhe uma da lista, não inventa do zero.',
+    acoes: ['Escolhe 3 pilares: um que ensina, um que conecta e um que vende', 'Anota toda ideia no mesmo lugar (bloco de notas serve)', 'Salva conteúdos que te inspiram numa pasta só pra isso'] },
+  constancia: { titulo: 'Constância que cabe na tua vida', texto: 'Uma meta pequena que tu cumpre vale mais que uma meta grande que tu abandona em fevereiro. O segredo é ter um dia fixo pra criar em lote.',
+    acoes: ['Marca na agenda um dia fixo pra gravar tudo da semana', 'Começa com menos posts do que tu acha que consegue', 'Quando falhar uma semana, só volta. Não recomeça do zero'] },
+  vergonha: { titulo: 'Aparecer aos pouquinhos, no teu tempo', texto: 'Não precisa virar outra pessoa em janeiro. Começa por conteúdos sem rosto (tela, mãos, bastidor) e aparece um pouquinho mais a cada mês.',
+    acoes: ['Mês 1: stories falando 15 segundos, uma vez por semana', 'Mês 2: um reel com rosto por semana, com roteiro na mão', 'Grava várias vezes e posta a melhor. Ninguém vê os erros'] },
+  gravar: { titulo: 'Gravar e editar sem perder a noite', texto: 'Roteiro curto, um app de edição só e tudo em lote. Grava num dia e edita no outro, sem misturar.',
+    acoes: ['Roteiro de 5 linhas: gancho, problema, dica, prova, chamada', 'Escolhe um app de edição e usa sempre o mesmo', 'Grava 3 ou 4 vídeos de uma vez, com a mesma roupa e luz'] },
+  vender: { titulo: 'Fazer o seguidor virar cliente', texto: 'Seguidor não compra o que não entende. Teu perfil precisa mostrar o que tu vende, e todo conteúdo precisa dizer qual é o próximo passo.',
+    acoes: ['Bio dizendo o que tu faz e pra quem, em uma frase', 'Destaque com tua oferta, depoimentos e como comprar', 'Termina os posts com uma chamada: comenta, chama no direct, vê o link'] },
+};
+
+const TRIMESTRES = {
+  publi: [
+    ['Perfil claro', 'Nicho definido, bio que diz quem tu é e destaques organizados. Marca escolhe quem ela entende rápido.'],
+    ['Constância e conexão', 'Postar no teu ritmo, toda semana, e conversar com quem comenta. Engajamento é o que a marca olha.'],
+    ['Mídia kit e primeiras parcerias', 'Montar teu mídia kit, começar com permutas que façam sentido e criar conteúdo de recebido.'],
+    ['Primeiras publis pagas', 'Prospectar marcas, saber o que cobrar e negociar com segurança.'] ],
+  orgulho: [
+    ['Tua identidade', 'Cores, fotos, bio e destaques com a tua cara. Perfil que tu tem vontade de mostrar.'],
+    ['Constância', 'Um ritmo de postagem que cabe na tua rotina, sem culpa.'],
+    ['Aparecer mais', 'Mais reels contigo, mais bastidor, mais da tua história.'],
+    ['Comunidade', 'Conversar, responder, criar conexão. Seguidora que vira amiga.'] ],
+  padrao: [
+    ['Perfil que vende', 'Bio, destaques e fixados mostrando o que tu oferece e pra quem. É a base de tudo.'],
+    ['Constância com intenção', 'Postar no teu ritmo, com os teus pilares, sem depender de inspiração.'],
+    ['Conteúdo que converte', 'Chamadas pra ação, stories de venda, depoimentos e prova do teu trabalho.'],
+    ['Escalar o que funcionou', 'Olhar os números, repetir o que deu certo e ajustar a tua oferta.'] ],
+};
+
+const RITMO = {
+  '1': { posts: 3, stories: '3x/sem', gravar: '1 dia' },
+  '2': { posts: 4, stories: '5x/sem', gravar: '1 dia' },
+  '3': { posts: 5, stories: 'todo dia', gravar: '2 dias' },
+  '4': { posts: 6, stories: 'todo dia', gravar: '2 dias' },
+};
+
+const HORA_CRIAR = {
+  maeclt: 'Teu tempo é curtinho: usa um bloco fixo no fim de semana (ex.: domingo de manhã) pra gravar e deixa os dias úteis só pra postar e responder.',
+  clt: 'Usa um bloco fixo fora do expediente pra gravar em lote, e o intervalo do almoço pra responder comentários e directs.',
+  mae: 'Aproveita os horários em que as crianças dormem ou estão ocupadas pra gravar, e deixa as ideias anotadas pra não perder tempo pensando.',
+  conta: 'Coloca o Insta na tua agenda como cliente: um horário fixo por dia, tratado como trabalho, não como sobra.',
+};
+
+function semana(nPosts, sonho) {
+  const pilarVenda = sonho === 'publi' ? ['Marcas', 'Recebido, review ou conteúdo que uma marca contrataria'] : ['Venda', 'Tua oferta, como funciona e como comprar'];
+  const pilares = [
+    ['Ensina', 'Uma dica que resolve um problema de quem te segue'],
+    ['Conecta', 'Tua rotina, bastidor ou história'],
+    pilarVenda,
+    ['Prova', 'Depoimento, resultado, antes e depois'],
+    ['Ensina', 'Passo a passo ou erro comum'],
+    ['Conecta', 'Tendência ou trend com a tua cara'],
+  ];
+  const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'];
+  const mapa = { 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5] }[nPosts];
+  let k = 0;
+  return dias.map((d, i) => {
+    if (!mapa.includes(i)) return '<div class="dia folga"><b>' + d + '</b>Folga do feed (stories, se der)</div>';
+    const [t, s] = pilares[k++];
+    return '<div class="dia"><b>' + d + '</b><span><span class="tag">' + t + '</span>' + s + '</span></div>';
+  }).join('');
+}
+
+function frasePitch() {
+  const t = { postar: 'não saber o que postar', constancia: 'manter a constância', vergonha: 'a vergonha de aparecer', gravar: 'gravar e editar', vender: 'transformar seguidor em cliente' }[resp.trava];
+  const s = { renda: 'ter uma renda extra pelo Insta', clt: 'viver do digital', publi: 'fechar parcerias com marcas', vender: 'vender mais', orgulho: 'ter um perfil que tu te orgulhe' }[resp.sonho];
+  return 'Tu me contou que quer ' + s + ' e que o que mais te travou foi ' + t + '. Esse plano é o mapa. No GPS do Perfil, eu analiso o teu perfil inteiro e monto contigo o caminho certo pra chegar lá, sem tu precisar adivinhar.';
+}
+
+function gerarPlano() {
+  $('tela-quiz').hidden = true;
+  const nome = esc(resp.nome.split(' ')[0]);
+  const tr = TRAVA[resp.trava];
+  const tri = TRIMESTRES[resp.sonho === 'publi' || resp.oferta === 'marcas' ? 'publi' : resp.sonho === 'orgulho' ? 'orgulho' : 'padrao'];
+  const r = RITMO[resp.tempo];
+  const nota = resp.nota;
+  const notaTexto = nota <= 4 ? 'Quem chega no teu perfil hoje ainda não entende quem tu é. A boa notícia: isso é o mais rápido de arrumar, e muda tudo.'
+    : nota <= 7 ? 'Teu perfil já mostra uma parte, mas ainda tem coisa escondida. Com alguns ajustes de bio, destaques e fixados ele começa a trabalhar por ti.'
+    : 'Teu perfil já tá bem encaminhado! Agora o foco é manter o ritmo e fazer ele converter mais.';
+  const inicio = { zero: 'Tu tá começando, e começar com plano já te coloca na frente.', solto: 'Tu já sabe postar. O que falta é um ritmo que caiba na tua vida.', cresceu: 'Tu já tem gente te olhando. Agora é fazer essa audiência virar resultado.', vende: 'Tu já vende. 2027 é pra vender com mais estratégia e menos cansaço.' }[resp.inicio];
+
+  let h = '<div class="plano-topo"><span class="rotulo">Planejamento 2027</span>' +
+    '<h1 class="serif">O 2027 da <em>' + nome + '</em></h1><p>' + esc(inicio) + '</p></div>' +
+
+    '<div class="bloco"><span class="rotulo">Tua meta</span><p class="meta-frase">"' + esc(resp.meta) + '"</p>' +
+    '<p>Salva essa frase. Lê ela toda vez que bater a preguiça.</p></div>' +
+
+    '<div class="bloco"><span class="rotulo">Teu ritmo ideal</span><h3 class="serif">O que cabe na tua semana</h3>' +
+    '<div class="numeros"><div class="numero"><b>' + r.posts + '</b><span>posts por semana</span></div>' +
+    '<div class="numero"><b>' + r.stories + '</b><span>de stories</span></div>' +
+    '<div class="numero"><b>' + r.gravar + '</b><span>de gravação</span></div></div>' +
+    '<p style="margin-top:12px">' + esc(HORA_CRIAR[resp.rotina]) + '</p></div>' +
+
+    '<div class="bloco"><span class="rotulo">Tua semana-tipo</span><h3 class="serif">Sem pensar no que postar</h3><div class="semana">' + semana(r.posts, resp.sonho) + '</div></div>' +
+
+    '<div class="bloco"><span class="rotulo">Teu foco número 1</span><h3 class="serif">' + esc(tr.titulo) + '</h3><p>' + esc(tr.texto) + '</p>' +
+    '<ul class="lista">' + tr.acoes.map(a => '<li>' + esc(a) + '</li>').join('') + '</ul></div>' +
+
+    '<div class="bloco"><span class="rotulo">Teu ano em 4 etapas</span><h3 class="serif">Um trimestre de cada vez</h3><div class="trimestres">' +
+    tri.map(([t, s], i) => '<div class="tri"><div class="q">' + (i + 1) + 'º<small>' + ['JAN–MAR', 'ABR–JUN', 'JUL–SET', 'OUT–DEZ'][i] + '</small></div><div><b>' + esc(t) + '</b><span>' + esc(s) + '</span></div></div>').join('') +
+    '</div></div>' +
+
+    '<div class="bloco"><span class="rotulo">Teu perfil hoje: nota ' + nota + '</span><h3 class="serif">Por onde começar em janeiro</h3><p>' + esc(notaTexto) + '</p></div>';
+
+  h += '<button class="presente-btn no-print" id="btn-presente" onclick="abrirPresente()">' + iconePresente(22) + 'Aperta aqui pra receber teu presente</button>' +
+    '<div id="presente" hidden></div>' +
+    '<div class="fim-acoes no-print"><button class="btn sec cheio" onclick="window.print()">Salvar meu plano em PDF</button>' +
+    '<button class="btn sec cheio" onclick="refazer()">Refazer as perguntas</button></div>' +
+    '<p class="rodape">Feito com carinho por Emillyn Amorim · @emillyn.amorim</p>';
+
+  const tela = $('tela-plano');
+  tela.innerHTML = h; tela.hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function abrirPresente() {
+  const box = $('presente');
+  const ate = prazoPresente();
+  const valendo = Date.now() < ate;
+  const temLink = /^https:\/\//.test(CHECKOUT_GPS_PRESENTE);
+  const nome = esc(resp.nome.split(' ')[0]);
+  let h = '<span class="rotulo">Teu presente, ' + nome + '</span>' +
+    '<h3 class="serif">GPS do Perfil com <em>R$100 de desconto</em></h3>' +
+    '<p>' + esc(frasePitch()) + '</p>' +
+    '<ul class="lista"><li>Análise completa do teu perfil</li><li>Nova estrutura de bio, destaques e feed</li><li>Ideias de conteúdo e de gancho pro teu nicho</li><li>Plano de ação personalizado</li><li>Meu suporte por 7 dias</li></ul>';
+  if (valendo) {
+    h += '<div class="preco-linha"><span class="preco-de">' + PRECO_CHEIO + '</span><span class="preco-por">' + PRECO_PRESENTE + '</span><span class="selo-off">R$100 off</span></div>' +
+      '<div class="prazo">Teu presente vale só por 24 horas. Acaba em <span id="relogio">' + tempoRestante(ate) + '</span></div>' +
+      (temLink
+        ? '<a class="btn cheio" href="' + CHECKOUT_GPS_PRESENTE + '" target="_blank" rel="noopener">Quero meu GPS com desconto</a>'
+        : '<a class="btn cheio" href="' + wa('Oi Emillyn! Fiz o Planejamento 2027 e quero o meu presente do GPS do Perfil') + '" target="_blank" rel="noopener">Quero meu GPS com desconto</a>') +
+      '<p style="text-align:center;margin-top:12px;font-size:13.5px"><a href="' + wa('Oi Emillyn! Fiz o Planejamento 2027 e queria falar contigo sobre o GPS do Perfil') + '" target="_blank" rel="noopener" style="color:var(--rose-esc);font-weight:600;text-decoration:underline">Quer falar com a Emillyn? Clica aqui</a></p>' +
+      '<div class="bonus">' + iconePresente(20) + '<div><b>Bônus no checkout:</b> teu escritório digital pra um 2027 organizado (template no Notion pra conteúdo, clientes, financeiro e metas) de <s>' + BUMP_CHEIO + '</s> por <b>' + BUMP_PRESENTE + '</b>. É só marcar a caixinha.</div></div>';
+  } else {
+    h += '<div class="prazo">O prazo do teu presente já acabou, mas me chama que eu vejo o que consigo fazer por ti.</div>' +
+      '<a class="btn cheio" href="' + wa('Oi Emillyn! Fiz o Planejamento 2027 e quero saber do GPS do Perfil') + '" target="_blank" rel="noopener">Falar com a Emillyn</a>';
+  }
+  box.innerHTML = h; box.className = 'presente no-print'; box.hidden = false;
+  if (valendo) {
+    clearInterval(window.__relogio);
+    window.__relogio = setInterval(() => {
+      const r = $('relogio'); if (!r) return clearInterval(window.__relogio);
+      if (Date.now() >= ate) { clearInterval(window.__relogio); abrirPresente(); return; }
+      r.textContent = tempoRestante(ate);
+    }, 30000);
+  }
+  $('btn-presente').hidden = true;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function wa(texto) { return 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(texto); }
+function iconePresente(t) {
+  return '<svg width="' + t + '" height="' + t + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
+}
+function refazer() {
+  for (const k in resp) delete resp[k];
+  passo = 0; $('tela-plano').hidden = true; $('tela-quiz').hidden = false; mostrar();
+}
+</script>
+</body>
+</html>
