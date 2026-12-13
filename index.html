@@ -401,7 +401,7 @@ function semana(nPosts, sonho) {
 function frasePitch() {
   const t = { postar: 'não saber o que postar', constancia: 'manter a constância', vergonha: 'a vergonha de aparecer', gravar: 'gravar e editar', vender: 'transformar seguidor em cliente' }[resp.trava];
   const s = { renda: 'ter uma renda extra pelo Insta', clt: 'viver do digital', publi: 'fechar parcerias com marcas', vender: 'vender mais', orgulho: 'ter um perfil que tu te orgulhe' }[resp.sonho];
-  return 'Tu me contou que quer ' + s + ' e que o que mais te travou foi ' + t + '. Esse plano é o mapa. No GPS do Perfil, eu analiso o teu perfil inteiro e monto contigo o caminho certo pra chegar lá, sem tu precisar adivinhar.';
+  return 'Tu me contou que quer ' + s + ' e que o que mais te travou foi ' + t + '. Esse plano é o mapa. Agora imagina não fazer esse caminho sozinha.';
 }
 
 function gerarPlano() {
@@ -457,9 +457,20 @@ function abrirPresente() {
   const temLink = /^https:\/\//.test(CHECKOUT_GPS_PRESENTE);
   const nome = esc(resp.nome.split(' ')[0]);
   let h = '<span class="rotulo">Teu presente, ' + nome + '</span>' +
-    '<h3 class="serif">GPS do Perfil com <em>R$100 de desconto</em></h3>' +
+    '<h3 class="serif">Eu pego na tua mão e <em>redesenho teu perfil</em> pra 2027</h3>' +
     '<p>' + esc(frasePitch()) + '</p>' +
-    '<ul class="lista"><li>Análise completa do teu perfil</li><li>Nova estrutura de bio, destaques e feed</li><li>Ideias de conteúdo e de gancho pro teu nicho</li><li>Plano de ação personalizado</li><li>Meu suporte por 7 dias</li></ul>';
+    '<p style="margin-top:10px">No <b>GPS do Perfil</b>, eu mesma analiso o teu perfil inteiro olhando pras <b>tuas</b> metas e objetivos, como essa aqui:</p>' +
+    '<p class="meta-frase" style="font-size:21px">"' + esc(resp.meta) + '"</p>' +
+    '<p>E desenho o caminho pra chegar lá. Tu recebe tudo pronto, é só copiar e colar:</p>' +
+    '<ul class="lista">' +
+      '<li><b>Análise completa</b> do teu perfil, feita por mim, com as tuas metas na mesa</li>' +
+      '<li><b>Nova estrutura</b>: bio, destaques, fixados e feed redesenhados</li>' +
+      '<li><b>Plano de ação</b> personalizado, passo a passo</li>' +
+      '<li><b>Calendário de conteúdos</b> com ideias e ganchos pro teu nicho</li>' +
+      '<li>Tudo pronto pra tu <b>só copiar e colar</b></li>' +
+      '<li><b>Meu suporte por 15 dias</b> pra tirar dúvida e ajustar contigo</li>' +
+    '</ul>' +
+    '<p style="margin-top:12px;font-weight:600;color:var(--cafe)">Tu não começa 2027 tentando adivinhar. Começa com o perfil pronto e o caminho desenhado.</p>';
   if (valendo) {
     h += '<div class="preco-linha"><span class="preco-de">' + PRECO_CHEIO + '</span><span class="preco-por">' + PRECO_PRESENTE + '</span><span class="selo-off">R$100 off</span></div>' +
       '<div class="prazo">Teu presente vale só por 24 horas. Acaba em <span id="relogio">' + tempoRestante(ate) + '</span></div>' +
