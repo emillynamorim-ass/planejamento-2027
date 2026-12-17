@@ -159,8 +159,8 @@
 // ============================================================
 //  AJUSTES — troque aqui quando mudar
 // ============================================================
-// Link do checkout da oferta especial do GPS (R$397,90) na Kiwify:
-const CHECKOUT_GPS_PRESENTE = 'https://pay.kiwify.com.br/M4B0oDx'; // oferta "GPS do Perfil — Presente 2027" R$397,90 (order bump escritório R$57,90)
+// Link do checkout do GPS na Kiwify (preço cheio; o presente de R$397,90 acabou em 17/12/2026):
+const CHECKOUT_GPS_PRESENTE = 'https://pay.kiwify.com.br/z7PZfsc'; // GPS do Perfil R$497,90 (order bump escritório R$57,90)
 // Quanto tempo o presente vale, contando de quando a pessoa recebe o plano:
 const PRESENTE_HORAS = 24;
 // Onde as respostas e o contato ficam guardados (Firebase do escritório, coleção leads_isca):
@@ -439,7 +439,7 @@ function gerarPlano() {
 
     '<div class="bloco"><span class="rotulo">Teu perfil hoje: nota ' + nota + '</span><h3 class="serif">Por onde começar em janeiro</h3><p>' + esc(notaTexto) + '</p></div>';
 
-  h += '<button class="presente-btn no-print" id="btn-presente" onclick="abrirPresente()">' + iconePresente(22) + 'Aperta aqui pra receber teu presente</button>' +
+  h += '<button class="presente-btn no-print" id="btn-presente" onclick="abrirPresente()">' + iconePresente(22) + 'Aperta aqui pra ver teu próximo passo</button>' +
     '<div id="presente" hidden></div>' +
     '<div class="fim-acoes no-print"><button class="btn sec cheio" onclick="window.print()">Salvar meu plano em PDF</button>' +
     '<button class="btn sec cheio" onclick="refazer()">Refazer as perguntas</button></div>' +
@@ -452,11 +452,9 @@ function gerarPlano() {
 
 function abrirPresente() {
   const box = $('presente');
-  const ate = prazoPresente();
-  const valendo = Date.now() < ate;
   const temLink = /^https:\/\//.test(CHECKOUT_GPS_PRESENTE);
   const nome = esc(resp.nome.split(' ')[0]);
-  let h = '<span class="rotulo">Teu presente, ' + nome + '</span>' +
+  let h = '<span class="rotulo">Teu próximo passo, ' + nome + '</span>' +
     '<h3 class="serif">Eu pego na tua mão e <em>redesenho teu perfil</em> pra 2027</h3>' +
     '<p>' + esc(frasePitch()) + '</p>' +
     '<p style="margin-top:10px">No <b>GPS do Perfil</b>, eu mesma analiso o teu perfil inteiro olhando pras <b>tuas</b> metas e objetivos, como essa aqui:</p>' +
@@ -468,30 +466,18 @@ function abrirPresente() {
       '<li><b>Plano de ação</b> personalizado, passo a passo</li>' +
       '<li><b>Calendário de conteúdos</b> com ideias e ganchos pro teu nicho</li>' +
       '<li>Tudo pronto pra tu <b>só copiar e colar</b></li>' +
-      '<li><b>Meu suporte por 15 dias</b> pra tirar dúvida e ajustar contigo</li>' +
+      '<li><b>Meu suporte por 30 dias</b> direto no WhatsApp, pra tirar dúvida e ajustar contigo</li>' +
     '</ul>' +
     '<p style="margin-top:12px;font-weight:600;color:var(--cafe)">Tu não começa 2027 tentando adivinhar. Começa com o perfil pronto e o caminho desenhado.</p>';
-  if (valendo) {
-    h += '<div class="preco-linha"><span class="preco-de">' + PRECO_CHEIO + '</span><span class="preco-por">' + PRECO_PRESENTE + '</span><span class="selo-off">R$100 off</span></div>' +
-      '<div class="prazo">Teu presente vale só por 24 horas. Acaba em <span id="relogio">' + tempoRestante(ate) + '</span></div>' +
+  {
+    h += '<div class="preco-linha"><span class="preco-por">' + PRECO_CHEIO + '</span><span style="font-size:13px;color:var(--cafe)">em até 2x no cartão</span></div>' +
       (temLink
-        ? '<a class="btn cheio" href="' + CHECKOUT_GPS_PRESENTE + '" target="_blank" rel="noopener">Quero meu GPS com desconto</a>'
-        : '<a class="btn cheio" href="' + wa('Oi Emillyn! Fiz o Planejamento 2027 e quero o meu presente do GPS do Perfil') + '" target="_blank" rel="noopener">Quero meu GPS com desconto</a>') +
+        ? '<a class="btn cheio" href="' + CHECKOUT_GPS_PRESENTE + '" target="_blank" rel="noopener">Quero meu GPS do Perfil</a>'
+        : '<a class="btn cheio" href="' + wa('Oi Emillyn! Fiz o Planejamento 2027 e quero o GPS do Perfil') + '" target="_blank" rel="noopener">Quero meu GPS do Perfil</a>') +
       '<p style="text-align:center;margin-top:12px;font-size:13.5px"><a href="' + wa('Oi Emillyn! Fiz o Planejamento 2027 e queria falar contigo sobre o GPS do Perfil') + '" target="_blank" rel="noopener" style="color:var(--rose-esc);font-weight:600;text-decoration:underline">Quer falar com a Emillyn? Clica aqui</a></p>' +
       '<div class="bonus">' + iconePresente(20) + '<div><b>Bônus no checkout: teu escritório digital pra um 2027 organizado.</b> Não adianta planejar e não enxergar isso no dia a dia. Finanças, agenda, tarefas, lembretes, teus serviços e clientes, tudo num lugar só e na tua frente. Em poucos cliques ele fica com a tua cara. De <s>' + BUMP_CHEIO + '</s> por <b>' + BUMP_PRESENTE + '</b>, é só marcar a caixinha.</div></div>';
-  } else {
-    h += '<div class="prazo">O prazo do teu presente já acabou, mas me chama que eu vejo o que consigo fazer por ti.</div>' +
-      '<a class="btn cheio" href="' + wa('Oi Emillyn! Fiz o Planejamento 2027 e quero saber do GPS do Perfil') + '" target="_blank" rel="noopener">Falar com a Emillyn</a>';
   }
   box.innerHTML = h; box.className = 'presente no-print'; box.hidden = false;
-  if (valendo) {
-    clearInterval(window.__relogio);
-    window.__relogio = setInterval(() => {
-      const r = $('relogio'); if (!r) return clearInterval(window.__relogio);
-      if (Date.now() >= ate) { clearInterval(window.__relogio); abrirPresente(); return; }
-      r.textContent = tempoRestante(ate);
-    }, 30000);
-  }
   $('btn-presente').hidden = true;
   box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
